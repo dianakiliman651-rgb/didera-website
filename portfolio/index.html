@@ -660,12 +660,7 @@ textarea.kit__in{resize:vertical;min-height:84px}
      kind:{uk:"Особистий бренд",ru:"Личный бренд",cs:"Osobní značka",en:"Personal brand"},
      text:{uk:"Сайт відеомейкерки: роботи, послуги, Instagram і заявка на проєкт.",ru:"Сайт видеомейкера: работы, услуги, Instagram и заявка на проект.",cs:"Web videomakerky: práce, služby, Instagram a poptávka projektu.",en:"A videomaker's site: work, services, Instagram and project requests."},
      say:{uk:"Тут роботи відеомейкерки самі збирають заявки",ru:"Здесь работы видеомейкера сами собирают заявки",cs:"Tady práce videomakerky samy sbírají poptávky",en:"Here a videomaker's work collects requests by itself"},
-     links:[["opensite","https://pylypiak-veronichka.ruby-rice-9201.chatgpt.site/"]]},
-    {name:"IRYNA BODLAK",slug:"iryna",type:"fresh",bar:"iryna-bodlak · the art of growth",img:"images/iryna.webp",room:"#7a2433",
-     kind:{uk:"Нумерологиня · особистий бренд",ru:"Нумеролог · личный бренд",cs:"Numeroložka · osobní značka",en:"Numerologist · personal brand"},
-     text:{uk:"Сайт практикуючої нумерологині: послуги для людей і бізнесу, історія, дипломи, запис на консультацію. П'ять мов.",ru:"Сайт практикующего нумеролога: услуги для людей и бизнеса, история, дипломы, запись на консультацию. Пять языков.",cs:"Web praktikující numeroložky: služby pro lidi i firmy, příběh, diplomy a objednání konzultace. Pět jazyků.",en:"A practising numerologist's site: services for people and business, her story, diplomas and consultation booking. Five languages."},
-     say:{uk:"Мій найсвіжіший проєкт. Цифри знають більше",ru:"Мой самый свежий проект. Цифры знают больше",cs:"Můj nejčerstvější projekt. Čísla vědí víc",en:"My newest project. Numbers know more"},
-     links:[["enter","works/iryna/index.html"]]}
+     links:[["opensite","https://pylypiak-veronichka.ruby-rice-9201.chatgpt.site/"]]}
   ];
 
   /* Username бота заявок без @, напр. "didera_requests_bot". Порожньо = кнопки бота сховані. */
@@ -748,8 +743,6 @@ textarea.kit__in{resize:vertical;min-height:84px}
       w.li.innerHTML='<a class="row" href="'+u+'"'+attrs(u)+'><b>'+w.name+'</b><span>'+typ+' · '+w.kind[l]+'</span><u>'+t.open+arrow(u)+'</u></a>';
     });
   }
-  var IB={uk:"uk",ru:"ru",cs:"cz",en:"en"};
-  document.addEventListener("click",function(e){var a=e.target.closest('a[href^="works/iryna"]');if(a){try{localStorage.setItem("ib-lang",IB[lang])}catch(x){}}});
   $("langs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.dataset.l)});
 
   /* ---------- Picks: "I want one like this" ---------- */
