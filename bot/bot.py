@@ -81,7 +81,7 @@ async def start(m: Message, state: FSMContext, command: CommandObject):
     old = await state.get_data()
     await state.clear()
     L = old.get("lang") or pick_lang(m.from_user.language_code)
-    # deep link: ?start=p_iryna · p_iryna_ru · p_iryna-aurea_bot_uk · p_none_site_cs
+    # deep link: ?start=p_pylypiak · p_pylypiak_ru · p_pylypiak-aurea_bot_uk · p_none_site_cs
     arg = (command.args or "").strip().lower()
     parts = arg.split("_") if arg else []
     if parts and parts[-1] in LANGS:

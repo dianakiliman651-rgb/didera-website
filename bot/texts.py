@@ -17,7 +17,6 @@ PROJECTS = {
     "aurea": "AUREA",
     "woodspace": "Woodspace",
     "pylypiak": "PYLYPIAK",
-    "iryna": "IRYNA BODLAK",
 }
 
 T = {

@@ -15,9 +15,9 @@
 
 ## Посилання з портфоліо
 
-- `https://t.me/<бот>?start=p_iryna`: людина одразу потрапляє на «Як у портфоліо: IRYNA BODLAK».
-- Мову можна додати в кінці: `?start=p_iryna_ru`, `p_marinek_cs`, `p_aurea_en`.
-- Назви проєктів: marinek, mistrfix, maison, alloro, donut, raspberry, aurea, woodspace, pylypiak, iryna.
+- `https://t.me/<бот>?start=p_pylypiak`: людина одразу потрапляє на «Як у портфоліо: PYLYPIAK».
+- Мову можна додати в кінці: `?start=p_pylypiak_ru`, `p_marinek_cs`, `p_aurea_en`.
+- Назви проєктів: marinek, mistrfix, maison, alloro, donut, raspberry, aurea, woodspace, pylypiak.
 
 ## Запуск
 

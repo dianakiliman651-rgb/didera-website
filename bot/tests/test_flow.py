@@ -52,8 +52,8 @@ async def main():
     s=await run("own site, RU, phone", [msg("/start"), cb("m:own"), msg("Салон красоты в Праге, нужна запись онлайн"), cb("pk:bot"),
         msg(contact=Contact(phone_number="+420111222333", first_name="Olena")), cb("send")])
     assert any(getattr(m,'chat_id',None)==999 and "Салон" in m.text for m in s.sent if hasattr(m,'text') and m.text)
-    s=await run("deep link iryna", [msg("/start p_iryna_cs"), cb("pk:site"), cb("skip"), msg("Přeskočit →"), cb("send")])
-    assert any(getattr(m,'chat_id',None)==999 and "IRYNA" in m.text for m in s.sent if getattr(m,'text',None))
+    s=await run("deep link pylypiak", [msg("/start p_pylypiak_cs"), cb("pk:site"), cb("skip"), msg("Přeskočit →"), cb("send")])
+    assert any(getattr(m,'chat_id',None)==999 and "PYLYPIAK" in m.text for m in s.sent if getattr(m,'text',None))
     s=await run("portfolio pick + wishes + lang switch", [msg("hello"), cb("lang"), cb("setlang:uk"), cb("m:like"), cb("pr:marinek"), cb("pk:unsure"), msg("Хочу інші кольори"), msg("olena@mail.cz"), cb("send")])
     s=await run("question", [msg("/start"), cb("m:q"), msg("Скільки займає розробка?")])
     s=await run("random text mid-flow + prices", [msg("/start"), msg("???"), msg("/prices")])
@@ -61,8 +61,8 @@ async def main():
 asyncio.run(main())
 
 async def more():
-    s=await run("from site: 2 projects + bot package", [msg("/start p_iryna-aurea_bot_uk"), msg("Студія йоги, хочу запис онлайн"), msg("Пропустити →"), cb("send")])
-    assert any(getattr(m,'chat_id',None)==999 and "IRYNA BODLAK, AUREA" in m.text and "йоги" in m.text for m in s.sent if getattr(m,'text',None))
+    s=await run("from site: 2 projects + bot package", [msg("/start p_pylypiak-aurea_bot_uk"), msg("Студія йоги, хочу запис онлайн"), msg("Пропустити →"), cb("send")])
+    assert any(getattr(m,'chat_id',None)==999 and "PYLYPIAK, AUREA" in m.text and "йоги" in m.text for m in s.sent if getattr(m,'text',None))
     s=await run("from site: no projects", [msg("/start p_none_site_en"), msg("Bakery"), msg("me@x.com"), cb("send")])
     print("MORE_OK")
 asyncio.run(more())
