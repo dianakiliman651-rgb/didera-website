@@ -406,7 +406,8 @@ textarea.kit__in{resize:vertical;min-height:84px}
 .tall .b3{min-height:46px;font-size:13px;padding:0 13px;gap:9px;border-radius:12px}
 .tall .b3 svg{width:17px;height:17px}
 .tall .go{display:none}
-.tall .cards,.tall .howto,.tall .tg{display:none}
+.tall .cards,.tall .howto{display:none}
+.tall .tg{font-size:calc(var(--u)*24);gap:calc(var(--u)*14);padding:0 calc(var(--u)*22) 0 calc(var(--u)*30)}
 .tall .plane{width:86vw;margin-left:-43vw;margin-top:-30vw}
 .tall .win__bar{height:24px}
 .tall .say{right:84%;font-size:12.5px;max-width:190px;width:max-content}
@@ -926,12 +927,14 @@ textarea.kit__in{resize:vertical;min-height:84px}
   });
 
   /* ---------- Fit the scene to any screen ---------- */
-  var stage=$("stage"),scene=$("scene"),ui=$("ui"),W=0,H=0,tall=false;
+  var stage=$("stage"),scene=$("scene"),ui=$("ui"),W=0,H=0,tall=false,panW=0,panP=-1,sceneTop=0;
   function layout(){
     W=stage.clientWidth;H=stage.clientHeight;tall=W/H<1.22;
     root.classList.toggle("tall",tall);
     var u=tall?Math.max(W/1280,H*.6/800):Math.max(W/1280,H/800),sw=1280*u,sh=800*u;
-    var cx=tall?720:640,left=Math.min(0,Math.max(W-sw,W/2-cx*u)),top=tall?0:H-sh;
+    var cx=tall?700:640,left=Math.min(0,Math.max(W-sw,W/2-cx*u)),top=tall?0:H-sh;
+    panW=Math.max(0,sw-W);sceneTop=top;
+    if(tall&&panW>0){if(panP<0)panP=-left/panW;left=-panP*panW}
     root.style.setProperty("--sceneH",sh+"px");
     root.style.setProperty("--u",u+"px");
     scene.style.transform="translate("+left+"px,"+top+"px)";
@@ -972,7 +975,7 @@ textarea.kit__in{resize:vertical;min-height:84px}
     tex(0,"images/plate.webp");tex(1,"images/map.png");
     gl.uniform1i(gl.getUniformLocation(pr,"A"),0);gl.uniform1i(gl.getUniformLocation(pr,"M"),1);
     var um=gl.getUniformLocation(pr,"m"),ut=gl.getUniformLocation(pr,"t"),ub=gl.getUniformLocation(pr,"bl");
-    function size(){var r=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}}
+    function size(){var r=Math.min(devicePixelRatio||1,3),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}}
     return {draw:function(t,mx,my,blink){if(ready<2)return;size();gl.uniform2f(um,mx,my);gl.uniform1f(ut,t);gl.uniform1f(ub,blink);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
   }
   var glApi=startGL();
@@ -982,7 +985,7 @@ textarea.kit__in{resize:vertical;min-height:84px}
   for(var i=0;i<16;i++)leaves.push({x:Math.random()*.34,y:Math.random(),s:.6+Math.random()*.9,r:Math.random()*6.3,v:.018+Math.random()*.02,p:Math.random()*6.3});
   for(i=0;i<9;i++)steam.push({l:i/9,o:Math.random()*6.3});
   function petals(t,dt){
-    var r=Math.min(devicePixelRatio||1,1.5),w=pc.clientWidth,h=pc.clientHeight;
+    var r=Math.min(devicePixelRatio||1,2),w=pc.clientWidth,h=pc.clientHeight;
     if(pc.width!==Math.round(w*r)){pc.width=Math.round(w*r);pc.height=Math.round(h*r)}
     px.setTransform(r,0,0,r,0,0);px.clearRect(0,0,w,h);
     var u=w/1280;
@@ -1026,7 +1029,8 @@ textarea.kit__in{resize:vertical;min-height:84px}
   $("hud").addEventListener("click",function(e){var b=e.target.closest("[data-step]");if(!b)return;var k=+b.dataset.step;
     if(k>n){$("talk").scrollIntoView({behavior:"smooth"})}else goTo(Math.max(0,k))});
   $("howto").addEventListener("click",function(){goTo(1)});
-  addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  var mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;mouse=true;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 
   var stars=[];
   for(var s=0;s<110;s++)stars.push({x:(Math.random()-.5)*2600,y:(Math.random()-.5)*1700,z:Math.random()*5000,red:Math.random()<.5});
@@ -1042,12 +1046,19 @@ textarea.kit__in{resize:vertical;min-height:84px}
   }
 
   var nextBlink=2.2,blink=0,blinkT=-9;
+  /* On a phone the picture is wider than the screen: it drifts slowly from the laptop to the peeking Diana, and a finger can pan it */
+  var panPh=Math.asin(Math.max(-1,Math.min(1,panP*2-1))),panHold=1.2,dragging=false,dx0=0,dp0=0;
+  cover.addEventListener("touchstart",function(e){if(!tall||!panW)return;dragging=true;dx0=e.touches[0].clientX;dp0=panP},{passive:true});
+  cover.addEventListener("touchmove",function(e){if(!dragging)return;panP=Math.max(0,Math.min(1,dp0-(e.touches[0].clientX-dx0)/panW))},{passive:true});
+  function endDrag(){if(!dragging)return;dragging=false;panHold=performance.now()/1000+2.5;var a=Math.asin(panP*2-1);panPh=Math.cos(panPh)>=0?a:Math.PI-a}
+  cover.addEventListener("touchend",endDrag);cover.addEventListener("touchcancel",endDrag);
   var last=performance.now();
   function frame(now){
     var dt=Math.min(.05,(now-last)/1000);last=now;var t=now/1000;
     var goal=dwell(progress());
     cur+=(goal-cur)*.055;
     if(Math.abs(goal-cur)<.0005)cur=goal;
+    if(!mouse){mx=Math.sin(t*.47)*.22;my=Math.sin(t*.31+1)*.14}
     rx+=(mx-rx)*.06;ry+=(my-ry)*.06;
     root.style.setProperty("--mx",rx.toFixed(3));root.style.setProperty("--my",ry.toFixed(3));
 
@@ -1058,6 +1069,10 @@ textarea.kit__in{resize:vertical;min-height:84px}
     cover.style.pointerEvents=hop<.6?"none":"";
     topbar.classList.toggle("solid",cur>.3);
 
+    if(hop>0&&tall&&panW>0){
+      if(!dragging&&t>panHold){panPh+=dt*.36;panP=.5+.5*Math.sin(panPh)}
+      scene.style.transform="translate("+(-panP*panW).toFixed(1)+"px,"+sceneTop+"px)";
+    }
     if(hop>0){
       if(t>nextBlink){blinkT=t;nextBlink=t+2.6+Math.random()*3.4}
       var bp=(t-blinkT)/.19;blink=bp>=0&&bp<=1?Math.sin(bp*3.1416):0;
